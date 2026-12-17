@@ -520,3 +520,35 @@ dialog textarea {
     animation: none;
   }
 }
+.album {
+  height:100%; overflow:auto; display:flex; flex-direction:column;
+  background:linear-gradient(#142e29a8,#18392db3 47%,#112b24fa),var(--view) center/cover;
+  padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  text-align:center;
+}
+.album .topline,.album .turn,.album nav {display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.album .topline {justify-content:space-between;font-size:clamp(20px,3vw,30px);padding:0 2vw}
+.album button {border-radius:28px;padding:0 clamp(9px,2vw,22px);font-size:clamp(14px,2vw,17px)}
+.album .song,.album .turn button {border:1px solid #fff1cd66}
+.album .inside {display:grid;place-items:center;flex:1;padding:10px 0}
+.album .cover h2 {font:italic clamp(38px,7vw,80px) Georgia,serif;margin:10px 0}
+.album .cover p {font:italic clamp(18px,2.4vw,25px) Georgia,serif;margin:0 0 24px}
+.album .open,.album nav button[aria-pressed=true] {color:#273c32;background:#ffe5bd}
+.album .leaf {width:min(94%,650px)}
+.album .paper {background:#fff1d9;color:#333d2e;border-radius:4px;padding:clamp(18px,4vh,42px);outline:1px solid #ac79596b;outline-offset:-8px;box-shadow:0 12px 35px #0e1e1beb}
+.album .paper small {font:11px Arial,sans-serif;letter-spacing:2px;color:#86523e;text-transform:uppercase}
+.album .paper p {white-space:pre-wrap;font:italic clamp(20px,3.8vh,34px)/1.35 Georgia,serif;margin:14px auto 4px;max-width:31em}
+.album .photo {padding:12px;background:#10241fde}
+.album .photo small {color:#ffe5bd}
+.album .photo img {display:block;margin:6px auto 0;max-width:100%;height:clamp(130px,calc(100dvh - 270px),640px);object-fit:contain}
+.album .turn {margin-top:14px}
+.album .info {font:12px/1.3 Georgia,serif;color:#d4cbad;margin:8px 0 0}
+.album [hidden] {display:none!important}
+@media (max-height:480px) {
+  .album .cover img {width:44px;height:44px}
+  .album .cover p {margin-bottom:12px}
+  .album .inside {padding:4px 0}
+  .album .turn {margin-top:5px}
+  .album .info {font-size:11px;margin-top:3px}
+  .album .photo img {height:calc(100dvh - 221px)}
+}

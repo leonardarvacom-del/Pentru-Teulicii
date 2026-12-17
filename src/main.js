@@ -509,9 +509,11 @@ function visibility() {
 async function start() {
   if (loading || portrait.matches) return;
   loading = true;
+  let albumUrls;
   try {
     const gift = await unlock();
     config = gift.config;
+    albumUrls = gift.urls;
     const {DefaultLoadingManager} = await import("three");
     DefaultLoadingManager.setURLModifier(url => gift.urls.get(url) || url);
     const portableConfig = JSON.parse(JSON.stringify(config));
@@ -561,6 +563,13 @@ async function start() {
     if ("serviceWorker" in navigator && isSecureContext)
       navigator.serviceWorker.register("./sw.js").catch(() => {});
   } catch (e) {
+    if (config?.media?.[0]?.src?.startsWith("blob:") && !ready) {
+      const { album } = await import("./album.js");
+      album(config, albumUrls);
+      if ("serviceWorker" in navigator && isSecureContext)
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      return;
+    }
     if (e.name === "OperationError" || e.name === "LinkError") {
       document.querySelector("#load p").textContent = "Deschide linkul complet primit în mesaj pentru a vedea cadoul.";
       $("output").hidden = $("progress").hidden = true;
