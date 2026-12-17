@@ -1,0 +1,20 @@
+{
+  "name": "Florilegium",
+  "short_name": "Florilegium",
+  "lang": "ro",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#293b33",
+  "theme_color": "#293b33",
+  "icons": [
+    {
+      "src": "assets/textures/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}
