@@ -552,3 +552,16 @@ dialog textarea {
   .album .info {font-size:11px;margin-top:3px}
   .album .photo img {height:calc(100dvh - 221px)}
 }
+
+
+#bodyText:not(:empty) {font:italic clamp(18px,2.4vw,23px)/1.4 Georgia,serif}
+#reader:has(#bodyText:not(:empty)) {width:min(78vw,620px)}
+#readerNav:empty {display:none}
+.album .photo.hasNote {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6px 15px}
+.album .photo.hasNote small {grid-column:1/-1}
+.album .photo.hasNote img {width:100%;margin:0;height:clamp(115px,calc(100dvh - 245px),520px)}
+.album .photo.hasNote p {color:#ffebc8;font-size:clamp(15px,2.6vh,22px);margin:0;padding:2px 6px;max-height:clamp(118px,calc(100dvh - 225px),530px);overflow:auto;touch-action:pan-y}
+@media (orientation:portrait) {
+  .album .photo.hasNote {grid-template-columns:1fr}
+  .album .photo.hasNote img {height:29dvh}
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#263930" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Florilegium</title>
+    <link rel="icon" href="./assets/textures/icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./src/ui/style.css?v=f877957f" />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="world" aria-label="Atelier tridimensional interactiv"></canvas>
+    <div class="vignette"></div>
+    <header>
+      <div class="brand">
+        <span class="rosette">❧</span><span>Florilegium</span>
+      </div>
+      <div class="music">
+        <button id="music" aria-label="Redă muzica">▷</button
+        ><span
+          ><small>COLOANĂ SONORĂ</small
+          ><b id="track">Muzică</b></span
+        ><button id="nextTrack" aria-label="Melodia următoare">›</button>
+      </div>
+      <div class="tools">
+        <button id="fullscreen" aria-label="Ecran complet">⛶</button
+        ><button id="settings" aria-label="Setări">⚙</button>
+      </div>
+    </header>
+    <footer>
+      <div>
+        <small id="chapter">CAPITOLUL I　 /　 III</small>
+        <h1 id="title">Buchetul</h1>
+        <p id="hint"></p>
+      </div>
+      <div id="actions"></div>
+    </footer>
+    <aside id="reasonNote" aria-live="polite" aria-atomic="true" hidden>
+      <small id="reasonNumber"></small>
+      <p id="reasonText"></p>
+      <span aria-hidden="true">❦</span>
+    </aside>
+    <section id="drawer" hidden aria-label="Setări">
+      <button class="close" aria-label="Închide">×</button
+      ><small>FLORILEGIUM</small>
+      <h2>Setări</h2>
+      <label
+        >Calitate grafică
+        <select id="quality">
+          <option>Performance</option>
+          <option selected>Balanced</option>
+          <option>Ultra</option>
+        </select></label
+      ><label
+        >Volum
+        <input
+          type="range"
+          id="volume"
+          min="0"
+          max="1"
+          step=".01"
+          value=".45" /></label
+      ><label>Ambianță <input type="checkbox" id="ambience" checked /></label
+      ><label class="upload"
+        >Adaugă muzică
+        <input id="audioFiles" type="file" accept="audio/*" multiple /></label
+      ><label class="upload"
+        >Adaugă fotografii sau filme
+        <input id="mediaFiles" type="file" accept="image/*,video/*" multiple
+      /></label>
+      <button id="shareBooks">Trimite cărțile</button>
+      <p id="notice"></p>
+    </section>
+    <section id="reader" hidden>
+      <button class="close" aria-label="Închide">×</button
+      ><small id="readerTag"></small>
+      <h2 id="readerTitle"></h2>
+      <p id="bodyText"></p>
+      <div id="readerNav"></div>
+    </section>
+    <dialog id="pageEditor" aria-labelledby="editorTitle">
+      <h2 id="editorTitle">Scrie pe pagină</h2>
+      <textarea
+        maxlength="600"
+        rows="5"
+        aria-label="Textul paginii"
+        placeholder="Scrie aici…"
+        spellcheck="true"
+      ></textarea>
+      <p role="status"></p>
+      <div class="dialog-actions">
+        <button data-cancel>Renunță</button><button data-save>Salvează</button>
+      </div>
+    </dialog>
+    <dialog id="bookShare" aria-labelledby="shareTitle">
+      <h2 id="shareTitle">Cărțile tale</h2>
+      <p>
+        Linkul include paginile scrise până acum. Deschide-l pe un dispozitiv
+        care are acces la atelier.
+      </p>
+      <input readonly aria-label="Link cu paginile scrise" />
+      <p>Pentru o copie permanentă, descarcă fișierul cadou.json.</p>
+      <p role="status"></p>
+      <div class="dialog-actions">
+        <button data-close>Închide</button><button data-export>Descarcă</button
+        ><button data-copy>Copiază linkul</button>
+      </div>
+    </dialog>
+    <div id="load" class="veil">
+      <div class="flower">✿</div>
+      <small>F L O R I L E G I U M</small>
+      <p>Se deschide atelierul…</p>
+      <progress max="1" value="0"></progress><output>0%</output>
+    </div>
+    <div id="rotate" class="veil">
+      <div class="phone">♡</div>
+      <span class="wordmark">Florilegium</span>
+      <p>Rotește telefonul pentru cea mai frumoasă experiență.</p>
+    </div>
+    <script>
+      if (location.protocol === "file:") {
+        document.querySelector("#load p").textContent =
+          "Deschide cadoul folosind linkul complet de pe GitHub Pages.";
+        document.querySelector("#load progress").hidden = true;
+        document.querySelector("#load output").hidden = true;
+      } else {
+        const app = document.createElement("script");
+        app.type = "module";
+        app.src = "./src/main.js?v=f877957f";
+        document.body.append(app);
+      }
+    </script>
+  </body>
+</html>
+

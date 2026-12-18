@@ -109,6 +109,8 @@ function controls() {
     const items = [back];
     if (book.count > 1)
       items.push(["‹", () => flip(-1)], ["Pagina următoare  ›", () => flip(1)]);
+    if (section === "Book" && book.text)
+      items.push(["Citește", () => dialog(book.title, "Pagina " + (book.page+1), book.text, []), true]);
     if (section === "Book" && !shelf.shared)
       items.push(["Scrie", editors.edit, true]);
     buttons(items);
@@ -207,6 +209,7 @@ function dialog(tag, title, body, items) {
     $("#readerNav").append(b);
   }
   $("#reader").hidden = false;
+  $("#reader").scrollTop = 0;
 }
 function home() {
   jar?.close();
@@ -528,8 +531,17 @@ async function start() {
     });
     audio = soundtrack(config);
     shelf = library(config);
+    if (config.bookPhotoCount) {
+      shelf.books = config.carti.map(b => b.pagini);
+      shelf.shared = true;
+      $("#shareBooks").hidden = true;
+    }
     gallery = await photographs(app, config);
-    book = paper(app, config, shelf, gallery, controls);
+    const pictures = config.bookPhotoCount
+      ? config.media.slice(0, config.bookPhotoCount).map(item =>
+          gallery.pictures.find(photo => photo.src === item.src) || {map:app.herb})
+      : gallery.pictures;
+    book = paper(app, config, shelf, {pictures}, controls);
     // Earlier exported gifts can still use the atelier's original note collection.
     const reasons =
       config.motive;
@@ -539,12 +551,12 @@ async function start() {
     const selected = (config.dvd ?? ["foto/3.webp", "foto/4.webp"]).map(
       resolve,
     );
-    const portraits = selected
+    const slides = selected
       .map((src) => gallery.pictures.find((p) => p.src === src))
-      .filter((p) => p && p.map.image.height > p.map.image.width);
+      .filter((p) => p && (config.bookPhotoCount || p.map.image.height > p.map.image.width));
     dvd = projector(
       app,
-      portraits,
+      slides,
       () => {
         if (section === "Player") controls();
       },
@@ -564,7 +576,7 @@ async function start() {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
   } catch (e) {
     if (config?.media?.[0]?.src?.startsWith("blob:") && !ready) {
-      const { album } = await import("./album.js");
+      const { album } = await import("./album.js?v=f877957f");
       album(config, albumUrls);
       if ("serviceWorker" in navigator && isSecureContext)
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -595,7 +607,8 @@ async function unlock() {
     throw new DOMException("Link incomplet", "LinkError");
   const raw = Uint8Array.from(atob(code.replace(/-/g,"+").replace(/_/g,"/")+"="), c => c.charCodeAt(0));
   const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-  const response = await fetch("./cadou.bin");
+  const edition = location.pathname.endsWith("/amintiri.html");
+  const response = await fetch(edition ? "./amintiri.bin" : "./cadou.bin");
   if (!response.ok) throw Error("Nu s-a încărcat cadoul.");
   const bytes = new Uint8Array(await response.arrayBuffer());
   const buffer = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.subarray(0,12)},key,bytes.subarray(12));
@@ -608,3 +621,4 @@ async function unlock() {
   }
   return {config,urls};
 }
+

@@ -16,8 +16,8 @@ export function album(config, urls) {
     <section class="leaf" hidden>
       <div class="paper" aria-live="polite">
         <small></small>
-        <p></p>
         <img hidden alt="">
+        <p></p>
       </div>
       <div class="turn">
         <button aria-label="Înapoi">‹</button>
@@ -56,7 +56,10 @@ export function album(config, urls) {
     const img = el('.paper img');
     el('.paper').classList.toggle('photo',photo);
     img.hidden = photo === false;
-    el('.paper p').hidden = photo;
+    const note = photo && config.bookPhotoCount ? config.carti[0].pagini[pos] : '';
+    el('.paper p').hidden = photo && !note;
+    el('.paper').classList.toggle('hasNote', !!note);
+    if (photo) el('.paper p').textContent = note || '';
     el('.paper small').textContent = m===2 ? 'Scrisoarea' : (photo ? 'Fotografia ' : 'Motivul ') + (pos+1) + ' din ' + n;
     if (photo) {
       img.src = config.media[pos].src;
@@ -75,3 +78,4 @@ export function album(config, urls) {
   el('.next').onclick=()=>show(mode,1);
   document.body.replaceChildren(panel);
 }
+
